@@ -1,0 +1,1912 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Green Light Monopoly: Money, Illusion, and Identity</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-dark: #071311;
+      --bg-emerald: #0b2420;
+      --gold: #d4af37;
+      --gold-light: #f3dc8a;
+      --gold-dim: #8c7026;
+      --cream: #f5efe1;
+      --muted: #b7c2bc;
+      --danger: #a83232;
+      --border-gold: 1px solid rgba(212, 175, 55, 0.55);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #10332d 0%, var(--bg-dark) 70%);
+      color: var(--cream);
+      font-family: 'Montserrat', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.5;
+    }
+
+    h1, h2, h3, .font-deco {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.08em;
+    }
+
+    .font-serif {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    /* Art Deco Double Border Frame */
+    .deco-frame {
+      position: relative;
+      background: rgba(7, 19, 17, 0.92);
+      border: 2px solid var(--gold);
+      box-shadow: 0 0 0 4px var(--bg-dark), 0 0 0 5px var(--gold-dim), 0 20px 50px rgba(0, 0, 0, 0.7);
+      padding: 2rem;
+    }
+
+    .deco-frame::before, .deco-frame::after {
+      content: "✦";
+      position: absolute;
+      color: var(--gold);
+      font-size: 0.9rem;
+      top: 6px;
+    }
+    .deco-frame::before { left: 10px; }
+    .deco-frame::after { right: 10px; }
+
+    /* Buttons */
+    .btn-gold {
+      background: linear-gradient(135deg, #c9a12d 0%, #f3dc8a 50%, #b88e22 100%);
+      color: #0b1916;
+      border: none;
+      padding: 0.85rem 1.8rem;
+      font-family: 'Cinzel', serif;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s, filter 0.2s;
+      box-shadow: 0 4px 15px rgba(212, 175, 55, 0.35);
+    }
+    .btn-gold:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 22px rgba(212, 175, 55, 0.55);
+      filter: brightness(1.08);
+    }
+    .btn-gold:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--gold-light);
+      border: 1px solid var(--gold);
+      padding: 0.65rem 1.2rem;
+      font-family: 'Cinzel', serif;
+      font-size: 0.8rem;
+      letter-spacing: 0.1em;
+      cursor: pointer;
+      transition: background 0.2s, color 0.2s;
+    }
+    .btn-outline:hover {
+      background: rgba(212, 175, 55, 0.15);
+    }
+
+    /* Screens */
+    .screen {
+      display: none;
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 2rem 1.2rem;
+      animation: fadeIn 0.5s ease;
+    }
+    .screen.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Intro Screen */
+    .intro-card {
+      max-width: 780px;
+      margin: 3rem auto;
+      text-align: center;
+      padding: 3rem 2.5rem;
+    }
+    .intro-subtitle {
+      color: var(--gold-light);
+      font-size: 0.9rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      margin-bottom: 0.8rem;
+    }
+    .intro-title {
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+      text-shadow: 0 2px 12px rgba(212, 175, 55, 0.3);
+    }
+    .intro-rules {
+      text-align: left;
+      margin: 2rem 0;
+      padding: 1.4rem 1.6rem;
+      background: rgba(11, 36, 32, 0.65);
+      border-left: 3px solid var(--gold);
+      font-size: 0.93rem;
+      color: #e3e8e5;
+    }
+    .intro-rules li {
+      margin-bottom: 0.65rem;
+      margin-left: 1.2rem;
+    }
+
+    /* Select Class Screen */
+    .class-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.2rem;
+      margin: 2rem 0;
+    }
+    .class-card {
+      background: rgba(11, 36, 32, 0.85);
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      padding: 1.4rem;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .class-card:hover {
+      border-color: var(--gold-light);
+      background: rgba(18, 56, 49, 0.95);
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px rgba(212, 175, 55, 0.2);
+    }
+    .class-card h3 {
+      color: var(--gold);
+      font-size: 1.15rem;
+      margin-bottom: 0.2rem;
+    }
+    .class-sub {
+      font-size: 0.8rem;
+      color: var(--gold-light);
+      margin-bottom: 0.8rem;
+      font-style: italic;
+    }
+    .class-stats {
+      font-size: 0.85rem;
+      color: #dce5e0;
+      padding: 0.5rem 0;
+      border-top: 1px dashed rgba(212, 175, 55, 0.3);
+      border-bottom: 1px dashed rgba(212, 175, 55, 0.3);
+      margin-bottom: 0.8rem;
+    }
+
+    /* Main Game Layout */
+    .hud-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      padding: 0.9rem 1.4rem;
+      margin-bottom: 1.5rem;
+      background: rgba(7, 19, 17, 0.95);
+      border: var(--border-gold);
+    }
+    .hud-item {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+    }
+    .hud-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      color: var(--gold-light);
+      text-transform: uppercase;
+    }
+    .hud-value {
+      font-family: 'Cinzel', serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--cream);
+    }
+    .pearl-badge {
+      display: inline-block;
+      padding: 0.2rem 0.6rem;
+      font-size: 0.72rem;
+      border-radius: 99px;
+      border: 1px solid var(--gold);
+      color: var(--gold-light);
+      background: rgba(212, 175, 55, 0.12);
+    }
+
+    .game-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 1.5rem;
+      align-items: start;
+    }
+    @media (max-width: 900px), (max-width: 1100px) and (orientation: portrait) {
+      .game-layout { grid-template-columns: 1fr; }
+    }
+
+    /* 5x5 Perimeter Board */
+    .board-viewport {
+      overflow: hidden;
+      border-radius: 2px;
+      background: #071714;
+      position: relative;
+      width: min(100%, 68vh);
+      aspect-ratio: 1 / 1;
+      justify-self: center;
+      isolation: isolate;
+    }
+    .board-viewport::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background:
+        linear-gradient(180deg, rgba(5, 18, 26, 0.82) 0%, rgba(24, 42, 49, 0.25) 38%, transparent 62%),
+        radial-gradient(circle at 50% 38%, rgba(217, 195, 120, 0.18), transparent 28%);
+    }
+    .board-viewport::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 28px;
+      height: 28px;
+      transform: translate(-50%, -50%);
+      z-index: 8;
+      border: 1px solid rgba(243, 220, 138, 0.55);
+      border-radius: 50%;
+      box-shadow:
+        0 -24px 0 -11px rgba(243, 220, 138, 0.42),
+        0 24px 0 -11px rgba(243, 220, 138, 0.42),
+        -24px 0 0 -11px rgba(243, 220, 138, 0.42),
+        24px 0 0 -11px rgba(243, 220, 138, 0.42);
+      pointer-events: none;
+    }
+    .board-stage {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.48s cubic-bezier(.18,.72,.18,1);
+      will-change: transform;
+    }
+    .board-stage.camera-moving {
+      animation: cameraPulse 0.42s ease-out;
+    }
+    .board {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      grid-template-rows: repeat(5, 1fr);
+      gap: 5px;
+      width: 100%;
+      height: 100%;
+      background: #0d2621;
+      padding: 8px;
+      border: 2px solid var(--gold);
+      box-shadow: 0 15px 40px rgba(0,0,0,0.65);
+      transition: transform 0.48s cubic-bezier(.18,.72,.18,1), filter 0.42s ease;
+      transform-origin: 50% 50%;
+      will-change: transform;
+      transform: perspective(760px) rotateX(48deg) scale(0.88);
+    }
+    .board.camera-moving {
+      filter: brightness(1.08) contrast(1.03);
+    }
+    @keyframes cameraPulse {
+      0% { translate: 0 0; }
+      35% { translate: 0 -5px; }
+      100% { translate: 0 0; }
+    }
+    .cell {
+      background: #f5efe1;
+      color: #162421;
+      border: 1px solid #9d823b;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 5px;
+      position: relative;
+      font-size: clamp(0.5rem, 0.78vw, 0.62rem);
+      font-weight: 600;
+      text-transform: uppercase;
+      transition: all 0.28s;
+      overflow: hidden;
+    }
+    .cell-icon {
+      width: clamp(24px, 6vw, 44px);
+      height: clamp(24px, 6vw, 44px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 3px;
+      color: #8f6b1f;
+    }
+    .cell-icon svg {
+      width: 100%;
+      height: 100%;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      filter: drop-shadow(0 1px 0 rgba(255,255,255,0.35));
+    }
+    .cell-name {
+      width: 100%;
+      min-width: 0;
+      max-width: 100%;
+      line-height: 1.05;
+      overflow-wrap: anywhere;
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 3;
+      overflow: hidden;
+    }
+    .cell .zone-bar {
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 6px;
+    }
+    .zone-west { background: #1d6f56; }
+    .zone-valley { background: #5a6065; }
+    .zone-nyc { background: #8f2632; }
+    .zone-east { background: #1f4f82; }
+    .cell.chance { background: #ece2c6; }
+    .cell.start { background: #e3d3a3; }
+
+    .cell.active-cell {
+      outline: 3px solid #f3dc8a;
+      box-shadow:
+        inset 0 0 18px rgba(212, 175, 55, 0.8),
+        0 0 22px rgba(243, 220, 138, 0.95),
+        0 12px 18px rgba(0,0,0,0.45);
+      z-index: 3;
+      transform: scale(1.09) translateY(-3px);
+      background: #fff5cf;
+    }
+    .player-token {
+      display: none;
+    }
+    .fps-compass {
+      position: absolute;
+      left: 50%;
+      top: 18px;
+      z-index: 9;
+      transform: translateX(-50%);
+      min-width: 180px;
+      text-align: center;
+      color: rgba(243, 220, 138, 0.82);
+      font-family: 'Cinzel', serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.22em;
+      text-shadow: 0 2px 5px #000;
+      pointer-events: none;
+    }
+    .fps-location {
+      position: absolute;
+      left: 18px;
+      bottom: 16px;
+      z-index: 9;
+      color: #f3dc8a;
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-shadow: 0 2px 5px #000;
+      pointer-events: none;
+    }
+    .dice-overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 12;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      background: transparent;
+      pointer-events: none;
+    }
+    .dice-overlay.active {
+      display: flex;
+      pointer-events: auto;
+    }
+    .dice-overlay.rolling,
+    .dice-overlay.show-result {
+      background: rgba(3, 13, 11, 0.42);
+      backdrop-filter: blur(2px);
+    }
+    .dice-overlay .roll-button,
+    .dice-overlay .dice-result {
+      position: relative;
+      z-index: 2;
+    }
+    .dice-overlay .roll-button {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      border: 2px solid var(--gold);
+      background: radial-gradient(circle at 35% 30%, #fff5cf, #c7a84a 58%, #80631c);
+      color: #0b1916;
+      font-family: 'Cinzel', serif;
+      font-size: 0.78rem;
+      font-weight: 900;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: pointer;
+      box-shadow:
+        0 0 0 8px rgba(7, 23, 20, 0.78),
+        0 0 32px rgba(243, 220, 138, 0.72);
+    }
+    .dice-overlay.rolling .roll-button,
+    .dice-overlay.show-result .roll-button {
+      display: none;
+    }
+    .dice-overlay .roll-button:hover {
+      filter: brightness(1.12);
+      transform: scale(1.03);
+    }
+    .dice-result {
+      display: none;
+      width: 116px;
+      height: 116px;
+      perspective: 700px;
+    }
+    .dice-overlay.rolling .dice-result,
+    .dice-overlay.show-result .dice-result {
+      display: block;
+    }
+    .dice-cube {
+      position: relative;
+      width: 74px;
+      height: 74px;
+      margin: 21px;
+      transform-style: preserve-3d;
+      transform: translateZ(-37px);
+      transition: transform 0.6s cubic-bezier(.2,.75,.2,1);
+    }
+    .dice-overlay.rolling .dice-cube {
+      animation: diceTumble 0.46s linear infinite;
+    }
+    .dice-overlay.show-result .dice-cube {
+      animation: none;
+      transform: translateZ(-37px) rotateX(-16deg) rotateY(-22deg) var(--dice-settle, rotateX(0deg) rotateY(0deg));
+    }
+    .die-face {
+      position: absolute;
+      width: 74px;
+      height: 74px;
+      border: 2px solid #d5bd79;
+      border-radius: 13px;
+      background: var(--pips, none), linear-gradient(145deg, #fffef8, #e1d6b7);
+      box-shadow: inset 0 0 12px rgba(92, 67, 24, 0.2);
+      backface-visibility: hidden;
+    }
+    .die-face.front {
+      transform: rotateY(0deg) translateZ(37px);
+      --pips: radial-gradient(circle 5px at 50% 50%, #10211d 98%, transparent 100%);
+    }
+    .die-face.back {
+      transform: rotateY(180deg) translateZ(37px);
+      --pips:
+        radial-gradient(circle 5px at 25% 25%, #10211d 98%, transparent 100%),
+        radial-gradient(circle 5px at 75% 25%, #10211d 98%, transparent 100%),
+        radial-gradient(circle 5px at 25% 50%, #10211d 98%, transparent 100%),
+        radial-gradient(circle 5px at 75% 50%, #10211d 98%, transparent 100%),
+        radial-gradient(circle 5px at 25% 75%, #10211d 98%, transparent 100%),
+        radial-gradient(circle 5px at 75% 75%, #10211d 98%, transparent 100%);
+    }
+    .die-face.right {
+      transform: rotateY(90deg) translateZ(37px);
+      --pips:
+        radial-gradient(circle 5px at 25% 25%, #10211d 98%, transparent 100%),
+        radial-gradient(circle 5px at 75% 75%, #10211d 98%, transparent 100%);
+    }
+    .die-face.left {
+      transform: rotateY(-90deg) translateZ(37px);
+      --pips:
+        radial-gradient(circle 5px at 25% 25%, #10211d 98%, transparent 100%),
+        radial-gradient(circle 5px at 75% 25%, #10211d 98%, transparent 100%),
+        radial-gradient(circle 5px at 50% 50%, #10211d 98%, transparent 100%),
+        radial-gradient(circle 5px at 25% 75%, #10211d 98%, transparent 100%),
+        radial-gradient(circle 5px at 75% 75%, #10211d 98%, transparent 100%);
+    }
+    .die-face.top {
+      transform: rotateX(90deg) translateZ(37px);
+      --pips:
+        radial-gradient(circle 5px at 25% 25%, #10211d 98%, transparent 100%),
+        radial-gradient(circle 5px at 50% 50%, #10211d 98%, transparent 100%),
+        radial-gradient(circle 5px at 75% 75%, #10211d 98%, transparent 100%);
+    }
+    .die-face.bottom {
+      transform: rotateX(-90deg) translateZ(37px);
+      --pips:
+        radial-gradient(circle 5px at 25% 25%, #10211d 98%, transparent 100%),
+        radial-gradient(circle 5px at 75% 25%, #10211d 98%, transparent 100%),
+        radial-gradient(circle 5px at 25% 75%, #10211d 98%, transparent 100%),
+        radial-gradient(circle 5px at 75% 75%, #10211d 98%, transparent 100%);
+    }
+    .dice-result[data-pips="1"] { --dice-settle: rotateX(0deg) rotateY(0deg); }
+    .dice-result[data-pips="2"] { --dice-settle: rotateX(0deg) rotateY(-90deg); }
+    .dice-result[data-pips="3"] { --dice-settle: rotateX(-90deg) rotateY(0deg); }
+    .dice-result[data-pips="4"] { --dice-settle: rotateX(90deg) rotateY(0deg); }
+    .dice-result[data-pips="5"] { --dice-settle: rotateX(0deg) rotateY(90deg); }
+    .dice-result[data-pips="6"] { --dice-settle: rotateX(0deg) rotateY(180deg); }
+    @keyframes diceTumble {
+      0% { transform: translateZ(-37px) rotateX(0) rotateY(0) rotateZ(0); }
+      100% { transform: translateZ(-37px) rotateX(360deg) rotateY(360deg) rotateZ(180deg); }
+    }
+    .board-center {
+      grid-column: 2 / 5;
+      grid-row: 2 / 5;
+      background: radial-gradient(circle at center, #113a33 0%, #071714 100%);
+      border: 1px solid var(--gold);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 1rem;
+    }
+    .green-light-orb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #44ff99;
+      box-shadow: 0 0 20px #44ff99, 0 0 40px rgba(68, 255, 153, 0.5);
+      margin-bottom: 0.7rem;
+      animation: pulseGlow 2.4s infinite ease-in-out;
+    }
+    @keyframes pulseGlow {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.18); opacity: 1; }
+    }
+
+    /* First-person Event Panel */
+    .event-panel {
+      min-height: 460px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+      isolation: isolate;
+    }
+    .event-panel::before,
+    .event-panel::after {
+      content: "";
+      position: absolute;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .event-panel::before {
+      inset: 0;
+      background:
+        linear-gradient(rgba(212, 175, 55, 0.025) 1px, transparent 1px),
+        radial-gradient(circle at center, transparent 42%, rgba(2, 12, 10, 0.48) 100%);
+      background-size: 100% 4px, 100% 100%;
+      opacity: 0.7;
+    }
+    .event-panel::after {
+      left: 50%;
+      top: 50%;
+      width: 22px;
+      height: 22px;
+      transform: translate(-50%, -50%);
+      border: 1px solid rgba(243, 220, 138, 0.18);
+      border-radius: 50%;
+      box-shadow:
+        0 -17px 0 -8px rgba(243, 220, 138, 0.16),
+        0 17px 0 -8px rgba(243, 220, 138, 0.16),
+        -17px 0 0 -8px rgba(243, 220, 138, 0.16),
+        17px 0 0 -8px rgba(243, 220, 138, 0.16);
+    }
+    .event-panel > * {
+      position: relative;
+      z-index: 1;
+    }
+    .zone-tag {
+      display: inline-block;
+      font-size: 0.7rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      border: 1px solid rgba(212, 175, 55, 0.5);
+      padding: 0.2rem 0.6rem;
+      margin-bottom: 0.6rem;
+    }
+    .event-title {
+      font-size: 1.45rem;
+      color: var(--gold);
+      margin-bottom: 0.75rem;
+    }
+    .event-desc {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.18rem;
+      line-height: 1.6;
+      color: #f3ede0;
+      margin-bottom: 1.2rem;
+    }
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      background: rgba(15, 43, 38, 0.85);
+      border: 1px solid rgba(212, 175, 55, 0.4);
+      color: var(--cream);
+      padding: 0.8rem 1rem;
+      margin-bottom: 0.6rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+    .option-btn:hover {
+      background: rgba(212, 175, 55, 0.18);
+      border-color: var(--gold-light);
+      transform: translateX(4px);
+    }
+    .option-letter {
+      font-family: 'Cinzel', serif;
+      color: var(--gold);
+      font-weight: 700;
+      margin-right: 0.4rem;
+    }
+
+    .outcome-box {
+      background: rgba(212, 175, 55, 0.08);
+      border-left: 3px solid var(--gold);
+      padding: 1rem 1.2rem;
+      margin: 1rem 0;
+    }
+    .outcome-delta {
+      font-family: 'Cinzel', serif;
+      font-size: 0.9rem;
+      color: var(--gold-light);
+      margin-bottom: 0.4rem;
+    }
+
+    .dice-area {
+      text-align: center;
+      padding: 1.5rem 0;
+    }
+    .dice-box {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 64px;
+      height: 64px;
+      margin: 0.8rem auto 1.2rem;
+      background: var(--cream);
+      color: #0b1916;
+      font-family: 'Cinzel', serif;
+      font-size: 2rem;
+      font-weight: 900;
+      border: 3px solid var(--gold);
+      border-radius: 10px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+    }
+
+    /* Art Deco Shareable Result Card (inspired by uploaded black/emerald & gold images) */
+    .result-wrapper {
+      max-width: 640px;
+      margin: 1rem auto 2rem;
+    }
+    .art-deco-card {
+      position: relative;
+      background: linear-gradient(180deg, #050d0c 0%, #0a1f1c 50%, #050d0c 100%);
+      border: 3px solid var(--gold);
+      padding: 2.6rem 2rem;
+      box-shadow:
+        0 0 0 6px #050d0c,
+        0 0 0 8px var(--gold-dim),
+        0 25px 60px rgba(0, 0, 0, 0.85);
+      overflow: hidden;
+    }
+    .art-deco-card::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border: 1px solid rgba(212, 175, 55, 0.45);
+      pointer-events: none;
+    }
+    .sunburst-top {
+      text-align: center;
+      color: var(--gold);
+      font-size: 1.6rem;
+      letter-spacing: 0.3em;
+      margin-bottom: 0.4rem;
+    }
+    .card-kicker {
+      text-align: center;
+      font-size: 0.72rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 0.5rem;
+    }
+    .result-char-name {
+      text-align: center;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      color: var(--gold);
+      text-shadow: 0 2px 14px rgba(212, 175, 55, 0.45);
+      margin-bottom: 0.2rem;
+    }
+    .result-archetype {
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.25rem;
+      color: #f3dc8a;
+      margin-bottom: 1rem;
+    }
+    .result-quote {
+      text-align: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic;
+      font-size: 1.1rem;
+      color: #e4e9e6;
+      padding: 0.8rem 1rem;
+      border-top: 1px solid rgba(212, 175, 55, 0.35);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.35);
+      margin-bottom: 1.5rem;
+    }
+    .card-section {
+      margin-bottom: 1.4rem;
+      position: relative;
+      z-index: 2;
+    }
+    .card-section h3 {
+      font-size: 0.9rem;
+      color: var(--gold);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+      border-bottom: 1px solid rgba(212, 175, 55, 0.3);
+      padding-bottom: 0.25rem;
+    }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 115px 1fr 42px;
+      align-items: center;
+      gap: 0.6rem;
+      margin-bottom: 0.4rem;
+      font-size: 0.8rem;
+    }
+    .bar-track {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #b88e22, #f3dc8a);
+    }
+    .journey-list {
+      list-style: none;
+      max-height: 190px;
+      overflow-y: auto;
+      padding-right: 0.4rem;
+      font-size: 0.82rem;
+    }
+    .journey-list li {
+      padding: 0.4rem 0;
+      border-bottom: 1px dashed rgba(212, 175, 55, 0.2);
+      color: #dce4df;
+    }
+    .result-actions {
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .footer-note {
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--muted);
+      margin-top: 1.5rem;
+    }
+
+    @media (max-width: 600px) {
+      .screen {
+        padding: 1rem 0.75rem;
+      }
+      .deco-frame {
+        padding: 1.15rem 0.9rem;
+      }
+      .intro-card {
+        margin: 0.5rem auto;
+      }
+      .intro-subtitle {
+        font-size: 0.72rem;
+        letter-spacing: 0.14em;
+      }
+      .intro-rules {
+        margin: 1.2rem 0;
+        padding: 1rem 0.8rem;
+        font-size: 0.86rem;
+      }
+      .class-grid {
+        grid-template-columns: 1fr;
+        gap: 0.8rem;
+        margin: 1.2rem 0;
+      }
+      .hud-bar {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.65rem;
+        padding: 0.8rem;
+        margin-bottom: 1rem;
+      }
+      .hud-item {
+        min-width: 0;
+      }
+      .hud-value {
+        font-size: clamp(0.78rem, 4vw, 1rem);
+        overflow-wrap: anywhere;
+      }
+      .pearl-badge {
+        width: fit-content;
+        max-width: 100%;
+        font-size: 0.64rem;
+        overflow-wrap: anywhere;
+      }
+      .hud-bar > .btn-outline {
+        grid-column: 1 / -1;
+        width: 100%;
+      }
+      .game-layout {
+        gap: 1rem;
+      }
+      .board-viewport {
+        width: min(100%, 68vh);
+      }
+      .fps-compass {
+        top: 10px;
+        min-width: 0;
+        width: 100%;
+        font-size: 0.58rem;
+        letter-spacing: 0.14em;
+      }
+      .fps-location {
+        left: 10px;
+        bottom: 10px;
+        font-size: 0.56rem;
+        letter-spacing: 0.08em;
+      }
+      .event-panel {
+        min-height: 340px;
+      }
+      .event-title {
+        font-size: 1.25rem;
+      }
+      .event-desc {
+        font-size: 1.08rem;
+      }
+      .option-btn {
+        padding: 0.7rem 0.75rem;
+        font-size: 0.84rem;
+      }
+      .art-deco-card {
+        padding: 2rem 1rem;
+      }
+      .bar-row {
+        grid-template-columns: minmax(74px, 0.8fr) minmax(0, 1fr) 32px;
+        gap: 0.4rem;
+        font-size: 0.7rem;
+      }
+      .result-actions > button {
+        width: 100%;
+      }
+    }
+
+    .screen#screen-game {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      width: 100vw;
+      max-width: none;
+      height: 100vh;
+      height: 100dvh;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+    }
+    .screen#screen-game.active {
+      display: block;
+    }
+    .screen#screen-game .hud-bar {
+      position: absolute;
+      top: max(0.75rem, env(safe-area-inset-top));
+      left: max(0.75rem, env(safe-area-inset-left));
+      right: max(0.75rem, env(safe-area-inset-right));
+      z-index: 20;
+      margin: 0;
+      padding: 0.7rem 1rem;
+      background: rgba(7, 19, 17, 0.78);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 8px 26px rgba(0, 0, 0, 0.35);
+    }
+    .screen#screen-game .game-layout {
+      position: absolute;
+      inset: 0;
+      display: block;
+      margin: 0;
+      padding: 0;
+    }
+    .screen#screen-game .board-viewport {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      aspect-ratio: auto;
+      justify-self: auto;
+      border-radius: 0;
+    }
+    .screen#screen-game .board {
+      width: min(100vw, 100vh);
+      height: min(100vw, 100vh);
+      gap: clamp(4px, 0.5vw, 8px);
+      padding: clamp(6px, 0.8vw, 12px);
+    }
+    .screen#screen-game .cell {
+      font-size: clamp(0.65rem, 1.1vw, 1rem);
+      padding: clamp(4px, 0.6vw, 10px);
+    }
+    .screen#screen-game .cell-icon {
+      width: clamp(18px, 4vw, 48px);
+      height: clamp(18px, 4vw, 48px);
+      margin-bottom: clamp(3px, 0.5vw, 8px);
+    }
+    .screen#screen-game .cell-name {
+      max-width: 92%;
+    }
+    .event-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: clamp(0.75rem, 3vw, 2rem);
+      background: rgba(2, 10, 9, 0.72);
+      backdrop-filter: blur(8px);
+      overflow-y: auto;
+    }
+    .event-modal.active {
+      display: flex;
+    }
+    .event-modal .event-panel {
+      width: min(760px, 100%);
+      min-height: 0;
+      max-height: min(88vh, 900px);
+      overflow-y: auto;
+      justify-content: flex-start;
+      gap: 1rem;
+      box-shadow:
+        0 0 0 5px rgba(7, 19, 17, 0.9),
+        0 0 0 7px var(--gold-dim),
+        0 24px 70px rgba(0, 0, 0, 0.8);
+    }
+    @media (max-width: 600px) {
+      .screen#screen-game .hud-bar {
+        top: max(0.5rem, env(safe-area-inset-top));
+        left: max(0.5rem, env(safe-area-inset-left));
+        right: max(0.5rem, env(safe-area-inset-right));
+        padding: 0.55rem 0.65rem;
+        gap: 0.45rem;
+      }
+      .screen#screen-game .hud-bar > .btn-outline {
+        width: auto;
+        min-height: 38px;
+        padding: 0.35rem 0.6rem;
+        font-size: 0.65rem;
+      }
+      .screen#screen-game .board {
+        width: min(100vw, 100vh);
+        height: min(100vw, 100vh);
+      }
+      .screen#screen-game .cell-icon {
+        width: clamp(16px, 4.5vw, 24px);
+        height: clamp(16px, 4.5vw, 24px);
+        margin-bottom: 2px;
+      }
+      .screen#screen-game .cell {
+        font-size: clamp(0.58rem, 2.4vw, 0.78rem);
+        padding: 2px;
+      }
+      .event-modal {
+        align-items: flex-end;
+        padding:
+          max(0.5rem, env(safe-area-inset-top))
+          max(0.5rem, env(safe-area-inset-right))
+          max(0.5rem, env(safe-area-inset-bottom))
+          max(0.5rem, env(safe-area-inset-left));
+      }
+      .event-modal .event-panel {
+        max-height: 88vh;
+        padding: 1.25rem 1rem;
+      }
+    }
+    @media (max-height: 600px) and (orientation: landscape) {
+      .screen#screen-game .cell-icon {
+        width: 16px;
+        height: 16px;
+        margin-bottom: 2px;
+      }
+      .screen#screen-game .cell {
+        font-size: 0.6rem;
+        padding: 2px;
+      }
+    }
+    @media print {
+      @page {
+        margin: 0.5in;
+      }
+      body {
+        min-height: 0;
+        overflow: visible;
+        background: #fff;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+      }
+      body > :not(#screen-result) {
+        display: none !important;
+      }
+      #screen-result.screen {
+        display: block !important;
+        width: 100%;
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        animation: none;
+      }
+      #screen-result .result-wrapper {
+        max-width: 640px;
+        margin: 0 auto;
+      }
+      #screen-result .result-actions {
+        display: none !important;
+      }
+      #screen-result .art-deco-card {
+        box-shadow: none;
+      }
+      #screen-result .journey-list {
+        max-height: none;
+        overflow: visible;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SCREEN 1: INTRO / RULES -->
+  <section id="screen-intro" class="screen active">
+    <div class="deco-frame intro-card">
+      <div class="intro-subtitle">20th-Century American Literature • Creative Project</div>
+      <h1 class="intro-title">The Green Light Monopoly</h1>
+      <p class="font-serif" style="font-size:1.25rem; color:#f3dc8a; margin-bottom:1.2rem;">
+        Money, Illusion, and Identity in <em>The Great Gatsby</em>
+      </p>
+      <p style="font-size:0.93rem; color:#dce5e0; max-width:600px; margin:0 auto;">
+        Step into 1922 New York in a first-person journey across West Egg, the Valley of Ashes, Manhattan, and East Egg.
+        In this world, accumulating wealth does not mean winning—every dollar you spend or withhold reveals who you truly are.
+      </p>
+
+      <ul class="intro-rules">
+        <li><strong>Board &amp; Perspective:</strong> Travel clockwise across 16 spaces (1 START, 4 CHANCE, and 11 literary encounters) from a first-person viewpoint by rolling a die each turn.</li>
+        <li><strong>Hidden Character Tracking:</strong> Every choice quietly aligns with <strong>Jay Gatsby (G)</strong>, <strong>Nick Carraway (N)</strong>, <strong>Daisy Buchanan (D)</strong>, or <strong>Tom Buchanan (T)</strong>.</li>
+        <li><strong>4 CHANCE Events:</strong> Two events (<em>West Egg</em> &amp; <em>NYC</em>) lower your social class by one tier—unless you hold the <strong>$350,000 Pearl Necklace</strong> as a protective charm. Two tragic events (<em>Valley of Ashes</em> &amp; <em>East Egg</em>) end your story instantly.</li>
+        <li><strong>Ending:</strong> Finish <strong>12 turns</strong> or trigger an instant-ending event to receive your shareable Art Deco character card, complete with your choice log and literary diagnosis.</li>
+      </ul>
+
+      <button class="btn-gold" onclick="showScreen('screen-select')">Start Journey</button>
+      <div class="footer-note">Group: 林若潔 B13102004 • 李艾蓁 B13102010 • 徐子涵 B13102011</div>
+    </div>
+  </section>
+
+  <!-- SCREEN 2: START — CHOOSE RESIDENCE -->
+  <section id="screen-select" class="screen">
+    <div class="deco-frame" style="text-align:center;">
+      <div class="intro-subtitle">START • Choose Your Residence</div>
+      <h2 style="font-size:1.9rem; color:var(--gold); margin-bottom:0.6rem;">Welcome to the Green Light Monopoly</h2>
+      <p class="font-serif" style="font-size:1.2rem; color:#e6dfd0; margin-bottom:1.2rem;">
+        Please decide where you would like to reside. Remember, wealth alone does not define your ending—only who you become.
+      </p>
+
+      <div class="class-grid" style="text-align:left;">
+        <div class="class-card" onclick="selectResidence(0)">
+          <div>
+            <h3>East Egg</h3>
+            <div class="class-sub">The Georgian Colonial Estate</div>
+            <div class="class-stats">
+              Starting Funds: <strong>$500,000</strong><br>
+              Pass START: <strong>+$80,000</strong>
+            </div>
+            <p style="font-size:0.84rem;">A grand estate across the bay, backed by old money and family privilege. Comfort comes easily here, and consequences rarely reach your door.</p>
+          </div>
+        </div>
+
+        <div class="class-card" onclick="selectResidence(1)">
+          <div>
+            <h3>West Egg</h3>
+            <div class="class-sub">The Colossal Mansion</div>
+            <div class="class-stats">
+              Starting Funds: <strong>$220,000</strong><br>
+              Pass START: <strong>+$50,000</strong>
+            </div>
+            <p style="font-size:0.84rem;">A dazzling new mansion built to impress. You have enough to host the grandest evenings, though true acceptance from East Egg may still stay out of reach.</p>
+          </div>
+        </div>
+
+        <div class="class-card" onclick="selectResidence(2)">
+          <div>
+            <h3>New York City</h3>
+            <div class="class-sub">158th Street Apartment</div>
+            <div class="class-stats">
+              Starting Funds: <strong>$60,000</strong><br>
+              Pass START: <strong>+$18,000</strong>
+            </div>
+            <p style="font-size:0.84rem;">A small apartment amid the noise and glamour of Manhattan. Every step offers a chance to climb higher—or lose what little you hold.</p>
+          </div>
+        </div>
+
+        <div class="class-card" onclick="selectResidence(3)">
+          <div>
+            <h3>Valley of Ashes</h3>
+            <div class="class-sub">Above the Garage</div>
+            <div class="class-stats">
+              Starting Funds: <strong>$8,000</strong><br>
+              Pass START: <strong>+$3,000</strong>
+            </div>
+            <p style="font-size:0.84rem;">Money is scarce and luxury remains far away, leaving you to face the cost of the city's excesses firsthand.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 3: MAIN GAME -->
+  <section id="screen-game" class="screen">
+    <div class="hud-bar">
+      <div class="hud-item">
+        <span class="hud-label">Residence / Status</span>
+        <span class="hud-value" id="hud-class">West Egg</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Cash Balance</span>
+        <span class="hud-value" id="hud-cash">$220,000</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Turn</span>
+        <span class="hud-value" id="hud-turn">0 / 12</span>
+      </div>
+      <div class="hud-item">
+        <span class="hud-label">Keepsake</span>
+        <span id="hud-pearl" class="pearl-badge" style="opacity:0.35;">No Pearl Necklace</span>
+      </div>
+      <button class="btn-outline" onclick="if(confirm('Finish now and view your character card?')) endGame('Voluntary Departure')">End Early</button>
+    </div>
+
+    <div class="game-layout">
+      <!-- 16-Space Board -->
+      <div class="board-viewport">
+        <div class="fps-compass">W &nbsp; 315° &nbsp; N &nbsp; 45° &nbsp; E</div>
+        <div class="fps-location" id="fps-location">CURRENT POSITION: START</div>
+        <div class="dice-overlay active" id="dice-overlay">
+          <button class="roll-button" id="central-roll-btn" onclick="rollDice()">Roll Dice</button>
+          <div class="dice-result" id="central-dice" data-pips="1" aria-label="Die showing 1">
+            <div class="dice-cube">
+              <span class="die-face front"></span>
+              <span class="die-face back"></span>
+              <span class="die-face right"></span>
+              <span class="die-face left"></span>
+              <span class="die-face top"></span>
+              <span class="die-face bottom"></span>
+            </div>
+          </div>
+        </div>
+        <div class="board-stage" id="board-stage">
+          <div class="board" id="board-grid">
+            <div class="board-center">
+              <div class="green-light-orb"></div>
+              <div class="font-deco" style="color:var(--gold); font-size:1.15rem; margin-bottom:0.3rem;">The Green Light<br>Monopoly</div>
+              <div class="font-serif" style="font-style:italic; color:#c8d5ce; font-size:0.95rem;">“Beat on, boats against the current”</div>
+              <div id="center-pos-label" style="margin-top:0.8rem; font-size:0.75rem; color:var(--gold-light); letter-spacing:0.12em;">POSITION: START</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="event-modal" id="event-modal" role="dialog" aria-modal="true">
+      <div class="deco-frame event-panel" id="event-panel">
+        <div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCREEN 4: SHAREABLE RESULT CARD -->
+  <section id="screen-result" class="screen">
+    <div class="result-wrapper">
+      <div class="art-deco-card" id="result-card-content">
+        <!-- Dynamic Art Deco Card -->
+      </div>
+      <div class="result-actions">
+        <button class="btn-gold" onclick="location.reload()">Play Again</button>
+        <button class="btn-outline" onclick="window.print()">Print / Save Card</button>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const CLASSES = [
+      { id: 0, name: "East Egg", subtitle: "The Georgian Colonial Estate", startCash: 500000, passStart: 80000 },
+      { id: 1, name: "West Egg", subtitle: "The Colossal Mansion", startCash: 220000, passStart: 50000 },
+      { id: 2, name: "New York City", subtitle: "158th Street Apartment", startCash: 60000, passStart: 18000 },
+      { id: 3, name: "Valley of Ashes", subtitle: "Above the Garage", startCash: 8000, passStart: 3000 }
+    ];
+
+    // Grid coordinates (row, col) for 5x5 perimeter clockwise starting at bottom-right (5,5)
+    const BOARD_COORDS = [
+      [5,5], [5,4], [5,3], [5,2], [5,1],
+      [4,1], [3,1], [2,1], [1,1],
+      [1,2], [1,3], [1,4], [1,5],
+      [2,5], [3,5], [4,5]
+    ];
+
+    // 16 Spaces matching the user's PDF and board layout
+    const SPACES = [
+      { id: 0, name: "START", zone: "Start", zoneClass: "start", type: "start" },
+      {
+        id: 1, name: "Nick's Bungalow", zone: "West Egg", zoneClass: "zone-west", type: "event",
+        prompt: "Rain hammers your roof in the afternoon. Your gardener has mowed your lawn, flowers crowd your living room, and Gatsby stands stiffly in a white suit and gold tie, steadying a defunct mantelpiece clock. Your cousin Daisy who married Tom is arriving for tea—unaware Gatsby, her former lover, is here. How do you handle the afternoon?",
+        options: [
+          { key: "A", char: "G", cash: -2000, text: "Supply the tea and lemon cakes, then slip out into the rain so they can have the room to themselves.", outcome: "When the clouds break, Daisy's cheeks are streaked with tears and Gatsby glows. You gave a five-year dream its stage—no matter the cost.", reason: "At Nick's Bungalow, you financed Gatsby's reunion and vanished into the rain, putting a five-year dream above comfort or consequence." },
+          { key: "B", char: "N", cash: -1000, text: "Serve simple tea and stay in the parlor as a polite buffer, keeping the afternoon grounded and honest.", outcome: "The clock barely ticks and conversation halts awkwardly, yet no secret vows are forced behind closed doors. You keep your conscience clear.", reason: "At Nick's Bungalow, you stayed as a polite buffer—preserving honesty and restraint even in awkward silence." },
+          { key: "C", char: "D", cash: -3000, text: "Welcome the flattery and luxury flowers, but hush any mention of Tom so the afternoon stays light and effortless.", outcome: "Laughter rises over gilded teacups while hard questions stay safely outside in the storm. Comfort lasts longer than honesty.", reason: "At Nick's Bungalow, you embraced luxury flowers while avoiding any mention of Tom, choosing pleasant illusion over truth." },
+          { key: "D", char: "T", cash: 0, text: "Cancel the secret meeting and casually ring East Egg to let Tom know where his wife is headed.", outcome: "Order returns swiftly across the bay. Gatsby's dream hits a locked door before the kettle even boils.", reason: "At Nick's Bungalow, you immediately called East Egg to restore order and shut Gatsby's dream outside the door." }
+        ]
+      },
+      {
+        id: 2, name: "CHANCE", zone: "West Egg", zoneClass: "zone-west chance", type: "chance_downgrade",
+        prompt: "Rumors from the Midwest: Someone exposes your humble origins—you are no \'Oxford man.\'"
+      },
+      {
+        id: 3, name: "Uncut Books", zone: "West Egg", zoneClass: "zone-west", type: "event",
+        prompt: "You duck into Gatsby's fancy library to escape the party noise—and catch a drunk guy in giant glasses freaking out by the shelves. \"Wait, these books are REAL, not cardboard! Hold on... the pages aren't even cut open. Nobody's ever read a single word in here!\" Just then, a sneaky dealer grins and whispers: \"Want a matching 'look-smart' set for your living room? Only $12,000.\" Would you?",
+        options: [
+          { key: "A", char: "N", cash: -150, text: "Skip the flex and spend $150 on a book you would actually read.", outcome: "Not very flashy, sure—but at least you'll actually read it, unlike someone.", reason: "At Uncut Books, you bought a modest $150 book to actually read, valuing substance over performative wealth." },
+          { key: "B", char: "D", cash: 0, text: "Spend nothing, admire how pretty the covers look, and head back to the champagne.", outcome: "Gorgeous from the doorway! Best not to think too hard about what's actually inside.", reason: "At Uncut Books, you admired the covers from afar without spending or looking deeper inside." },
+          { key: "C", char: "G", cash: -12000, text: "Buy the $12,000 set. Reading is optional—making the dream look legit is priceless.", outcome: "Your living room screams \"cultured millionaire.\" Who cares if the pages are glued shut?", reason: "At Uncut Books, you paid $12,000 for unread leather volumes—trying to buy cultural legitimacy through appearances." },
+          { key: "D", char: "T", cash: 0, text: "Laugh out loud at the fake vibe and shove the book back crookedly: \"Nice try—money can't buy class.\"", outcome: "The whole room goes quiet and the shelf wobbles. $0 spent, maximum attitude.", reason: "At Uncut Books, you scoffed that money can't buy class, asserting hereditary superiority without spending a dime." }
+        ]
+      },
+      {
+        id: 4, name: "Gatsby's Mansion", zone: "West Egg", zoneClass: "zone-west", type: "event",
+        prompt: "It's Saturday party night at Gatsby's mansion. A guest rips her gown on a chair while strangers whisper, \"I bet he killed a man.\" Meanwhile, the host isn't even drinking—he just stands on the steps scanning the crowd, waiting for one specific person. The party planner leans over and grins: \"Want to pitch in $15,000 to throw an even wilder encore next weekend?\"",
+        options: [
+          { key: "A", char: "T", cash: 0, text: "Drink the host's free liquor while calling this whole place a tacky circus—and make a mental note to run a background check on him tomorrow.", outcome: "You didn't pay a dime, trashed the host's taste, and walked out determined to put this \"new money\" outsider back in his place.", reason: "At Gatsby's Mansion, you drank free liquor while plotting to expose the new-money host's background." },
+          { key: "B", char: "D", cash: 0, text: "Spend nothing, sip the free champagne while everything looks glittery, and bolt the second the crowd gets loud and messy.", outcome: "Zero bill, all the sparkle—and when tipsy guests start arguing by the pool, you're already safely in the limo home.", reason: "At Gatsby's Mansion, you enjoyed the free sparkle and fled the instant things grew messy." },
+          { key: "C", char: "G", cash: -15000, text: "Drop $15,000 to keep the music and champagne going—plus send that girl a brand-new dress. If the right guest finally shows up, it's worth every cent.", outcome: "You bought a dazzling show—even if the one person you're waiting for still isn't there.", reason: "At Gatsby's Mansion, you poured $15,000 into an encore party purely in hopes the right guest would appear." },
+          { key: "D", char: "N", cash: 0, text: "Keep your wallet closed, skip the chaos, and watch from the steps—way more eye-opening than funding strangers' hangovers.", outcome: "Sober enough to notice nobody even knows the host's real name, you slip back home with your cash—and your clear head—intact.", reason: "At Gatsby's Mansion, you stood sober on the steps observing how hollow the spectacle truly was." }
+        ]
+      },
+      {
+        id: 5, name: "Wilson's Garage", zone: "Valley of Ashes", zoneClass: "zone-valley", type: "event",
+        prompt: "You pull your bright yellow car into a dusty garage under the brutal summer sun. The owner—George Wilson, drags himself out to pump your gas. \"Just figured out my wife's been hiding something... so I need fast cash to flip a car and haul her out west.\" Glancing up, you spot his wife glaring furiously down from the upstairs window. George asks: \"Think you could front me $5,000 to get a car deal moving?\"",
+        options: [
+          { key: "A", char: "G", cash: -5000, text: "Hand over $5,000 for his fresh-start dream out west (plus the gas). Everyone deserves a chance to reinvent themselves somewhere new.", outcome: "George blinks at the cash like it's a miracle. Sure, moving west probably won't fix a broken marriage—but you'll always bet on a comeback story.", reason: "At Wilson's Garage, you handed George $5,000 out of blind faith in reinvention and second chances." },
+          { key: "B", char: "D", cash: -20, text: "Stay glued to the seat away from the dust, toss $20 out the window, and tell the driver to hurry back to somewhere cool.", outcome: "Grease avoided, awkward stare dodged. Whatever blows up behind you can stay behind you.", reason: "At Wilson's Garage, you tossed $20 from the car to escape the dust and avoid witnessing someone else's crisis." },
+          { key: "C", char: "N", cash: 0, text: "Pay the exact price for gas, gently ask George if he's okay, and stay out of everyone's messy marriage drama.", outcome: "No grand rescues, no lies, and no fake promises. You roll away with a clear conscience.", reason: "At Wilson's Garage, you offered quiet decency without making false promises or meddling." },
+          { key: "D", char: "T", cash: 0, text: "Tell George to put the gas money on your tab, bark that you'll \"send a car over tomorrow\" to keep him waiting, and peel out right away.", outcome: "Free gas, total leverage, and zero guilt. You keep a desperate man hooked on your schedule and leave both tasting your lavish dust.", reason: "At Wilson's Garage, you kept a desperate man waiting on your tab, wielding power without guilt." }
+        ]
+      },
+      {
+        id: 6, name: "CHANCE", zone: "Valley of Ashes", zoneClass: "zone-valley chance", type: "chance_end",
+        prompt: "An autumn leaf drifts across the pool. A shadow rises behind you before the phone can ring.",
+        endReason: "Fatal Chance — Gunshot by the Pool"
+      },
+      {
+        id: 7, name: "Dr. Eckleburg", zone: "Valley of Ashes", zoneClass: "zone-valley", type: "event",
+        prompt: "You hit the brakes beneath two enormous, faded blue eyes glaring down over the ashheaps through giant yellow spectacles. A heartbroken local whispers, \"You can't fool God—those eyes see everything.\" A deadpan diner owner sighs, \"Buddy, that's literally an eye-doctor ad.\" A slick billboard agent asks: \"Want to drop $6,000 to repaint these eyes gleaming bright so they never fade?\"",
+        options: [
+          { key: "A", char: "D", cash: 0, text: "Spend nothing, pull your hat low so you don't have to look up, and tell the driver to hurry past this depressing view.", outcome: "Eyes out of sight, guilt out of mind. Why ruin a perfectly good afternoon worrying about whether a giant billboard approves of your choices?", reason: "Under Dr. Eckleburg's eyes, you pulled your hat low to avoid guilt and discomfort." },
+          { key: "B", char: "N", cash: 0, text: "Keep your wallet closed, agree with the diner owner that it's just an old advertisement, and stay quiet while everyone projects their guilt onto the paint.", outcome: "No fake sermons, no dramatic bills—just clear eyes and a dusty highway. You see the sign for exactly what it is.", reason: "Under Dr. Eckleburg's eyes, you saw clearly that it was just an old ad—not projecting illusion onto the ashheaps." },
+          { key: "C", char: "T", cash: 0, text: "Scowl straight back at the billboard, laugh off the \"God sees everything\" speech, and warn the agent you'll pull strings to tear this eyesore down.", outcome: "Not a dime spent, not a shred of shame felt. In your world, rules and watchful eyes are only for the people stuck living under the ashheaps.", reason: "Under Dr. Eckleburg's eyes, you sneered at moral judgment as something meant only for the powerless." },
+          { key: "D", char: "G", cash: -6000, text: "Pay $6,000 to repaint the faded eyes bright blue and gold. Sure, it started as an ad—but turning something ordinary into an eternal symbol? That's the dream.", outcome: "You just spent six grand beautifying a billboard—and somehow you're convinced it means the universe is rooting for you.", reason: "Under Dr. Eckleburg's eyes, you paid $6,000 to turn a faded ad into an eternal symbol of your dream." }
+        ]
+      },
+      {
+        id: 8, name: "Queensboro Bridge", zone: "Valley of Ashes", zoneClass: "zone-valley", type: "event",
+        prompt: "The afternoon sun shines over the East River as Gatsby's yellow car speeds toward Manhattan. Beside you, Gatsby speaks excitedly about the life he has built and the world he wants to be part of. Across the bridge, the city rises like a promise of wealth and opportunity. What do you do as the car approaches the city?",
+        options: [
+          { key: "A", char: "G", cash: -2000, text: "Encourage Gatsby to keep chasing his dream, telling him that he can become part of this world if he works hard enough.", outcome: "Gatsby smiles as the car moves forward. You believe that with enough effort, anyone can reach the life they want, even if it takes years to get there.", reason: "On Queensboro Bridge, you encouraged Gatsby to keep chasing the boundless promise of Manhattan." },
+          { key: "B", char: "N", cash: 1000, text: "Stay quiet and observe the city, thinking about the differences between the wealthy people living there and those who are not as lucky.", outcome: "You arrive in Manhattan with a better understanding of the world around you. While others are busy chasing success, you prefer to take a step back.", reason: "On Queensboro Bridge, you quietly observed the widening divide beneath the glittering skyline." },
+          { key: "C", char: "D", cash: 3000, text: "Enjoy listening to Gatsby's stories, but decide that having a comfortable life and a secure social position is more important than taking risks.", outcome: "The city looks beautiful from the car window, but you are not interested in risking everything for an uncertain future.", reason: "On Queensboro Bridge, you chose secure comfort over risking your position for an uncertain dream." },
+          { key: "D", char: "T", cash: 2000, text: "Remind Gatsby that having money does not mean he truly belongs to the upper class, and that people like you have always been part of this world.", outcome: "Gatsby may have the money and the house, but you believe that some things cannot be bought.", reason: "On Queensboro Bridge, you reminded Gatsby that old-money belonging cannot be purchased." }
+        ]
+      },
+      {
+        id: 9, name: "Myrtle's Flat", zone: "New York City", zoneClass: "zone-nyc", type: "event",
+        prompt: "The apartment is full of guests, music, and cigarette smoke. Myrtle is wearing a new dress and happily talking to everyone. Tom sits on the sofa, drinking and talking as if he owns the place. As the evening goes on, Myrtle starts talking about Daisy, making Tom increasingly uncomfortable. The atmosphere becomes tense. What do you do?",
+        options: [
+          { key: "A", char: "N", cash: 1000, text: "Stay out of the conversation and observe how everyone acts differently when they are trying to impress each other.", outcome: "The party goes on, but you notice that not everything is as perfect as it seems.", reason: "At Myrtle's Flat, you stayed detached and noticed how everyone performed happiness to impress others." },
+          { key: "B", char: "D", cash: 3000, text: "Join the party, enjoy the drinks and attention, and avoid bringing up anything that might ruin the evening.", outcome: "Everyone continues laughing and enjoying themselves. You decide there is no need to worry about problems when you can simply enjoy the moment.", reason: "At Myrtle's Flat, you embraced the drinks and laughter while ignoring the mounting tension." },
+          { key: "C", char: "T", cash: 2000, text: "Tell Myrtle to stop talking about Daisy and remind her that she should know her place.", outcome: "The room becomes quiet, and Myrtle stops talking. You make it clear that you are the one who decides what is acceptable.", reason: "At Myrtle's Flat, you silenced Myrtle and enforced strict class boundaries." },
+          { key: "D", char: "G", cash: -2000, text: "Encourage Myrtle to keep dreaming about a better life, telling her that she should not give up on becoming someone she wants to be.", outcome: "Myrtle becomes more excited about the future. For one night, she can forget about her ordinary life.", reason: "At Myrtle's Flat, you encouraged Myrtle's impossible hope to escape her ordinary life." }
+        ]
+      },
+      {
+        id: 10, name: "CHANCE", zone: "New York City", zoneClass: "zone-nyc chance", type: "chance_downgrade",
+        prompt: "Federal Prohibition agents raid the speakeasy tied to Meyer Wolfshiem. Your name is in the papers."
+      },
+      {
+        id: 11, name: "Plaza Hotel", zone: "New York City", zoneClass: "zone-nyc", type: "event",
+        prompt: "The summer heat fills the room at the Plaza Hotel. Gatsby insists that Daisy has never really loved her husband. Tom attacks Gatsby's past and his business. Everyone turns to Daisy, waiting for her to say who she truly loves. What do you do?",
+        options: [
+          { key: "A", char: "D", cash: 3000, text: "Avoid getting involved in the argument and quietly encourage Daisy to go home with Tom, where she can return to her familiar and comfortable life.", outcome: "The argument slowly comes to an end, and you choose not to make things more complicated.", reason: "At the Plaza Hotel, you steered Daisy back toward Tom's familiar, comfortable world." },
+          { key: "B", char: "T", cash: 2000, text: "Bring up Gatsby's past and confront him about where his money really comes from, making it clear that he cannot simply take Daisy away from Tom.", outcome: "You make sure everyone knows that Gatsby is not as perfect as he wants them to believe.", reason: "At the Plaza Hotel, you exposed Gatsby's past to protect what you believe belongs to Tom's class." },
+          { key: "C", char: "G", cash: -3000, text: "Stand by Gatsby and encourage Daisy to leave Tom, believing that she deserves to be with the person she truly loves.", outcome: "You refuse to let Gatsby give up on the woman he has loved for so many years.", reason: "At the Plaza Hotel, you defended Gatsby's dream that love can erase the past." },
+          { key: "D", char: "N", cash: 1000, text: "Listen to both sides and avoid making a quick judgment. You want to understand what really happened before deciding who is right.", outcome: "You watch the argument continue without getting too involved. Everyone has their own version of the truth.", reason: "At the Plaza Hotel, you withheld judgment and realized no one in the room was entirely innocent." }
+        ]
+      },
+      {
+        id: 12, name: "Buchanan Mansion", zone: "New York City", zoneClass: "zone-nyc", type: "event",
+        prompt: "After a long and difficult day, you return to the Buchanan mansion. The accident involving Myrtle has caused more trouble than anyone expected. Outside, people are asking questions, and the truth may soon come out. What do you do?",
+        options: [
+          { key: "A", char: "T", cash: 4000, text: "Use your influence to keep the situation under control and make sure that neither you nor Daisy gets into trouble.", outcome: "You know how to protect what belongs to you. With enough money and influence, the problems outside can be taken care of.", reason: "At Buchanan Mansion, you used influence to bury the truth and shield your privilege." },
+          { key: "B", char: "G", cash: -3000, text: "Tell Daisy that you are willing to take the blame for what happened, because protecting her matters more than protecting yourself.", outcome: "You are willing to sacrifice everything for someone you love. Protecting Daisy is worth the cost.", reason: "At Buchanan Mansion, you offered to take the blame for the accident to protect Daisy." },
+          { key: "C", char: "N", cash: -1000, text: "Encourage Daisy to also tell the truth and take responsibility for what happened, even if it means facing serious consequences.", outcome: "You know that the truth will not be easy to accept, but you cannot ignore what happened.", reason: "At Buchanan Mansion, you urged Daisy to face the truth and accept moral responsibility." },
+          { key: "D", char: "D", cash: 3000, text: "Stay inside the mansion and avoid talking about the accident. You would rather leave everything behind and return to your comfortable life.", outcome: "The house remains quiet as you try to forget what happened.", reason: "At Buchanan Mansion, you retreated behind closed doors to erase the tragedy from your life." }
+        ]
+      },
+      {
+        id: 13, name: "$350,000 Pearl Necklace", zone: "East Egg", zoneClass: "zone-east", type: "event",
+        prompt: "A beautiful pearl necklace worth $350,000 sits inside an elegant jewelry box. Tom has given it to Daisy as a wedding gift, promising her a wealthy and comfortable life. Just before the wedding, Daisy receives a letter from Gatsby and starts crying. The wedding is about to begin. What do you do?",
+        options: [
+          { key: "A", char: "N", cash: 1000, text: "Read the letter carefully and suggest that Daisy take some time to think before making such an important decision.", outcome: "You understand that Daisy is confused, and sometimes it is better to think things through before choosing.", reason: "At the Pearl Necklace scene, you encouraged Daisy to pause and reflect rather than rush." },
+          { key: "B", char: "G", cash: -3000, text: "Tell Daisy to follow her heart and leave the wedding, reminding her that money cannot replace true love.", outcome: "The necklace is left behind. You believe that love is worth more than money.", reason: "At the Pearl Necklace scene, you insisted that love matters more than the $350,000 gift." },
+          { key: "C", char: "D", cash: 4000, grantPearl: true, text: "Put on the necklace, wipe away your tears, and continue with the wedding. (Gains Pearl Necklace charm to block 1 downgrade!)", outcome: "The wedding begins, and the pearls shine around your neck. You decide that the life Tom offers is too difficult to give up.", reason: "You clasped the $350,000 pearl necklace and chose Tom's security—gaining the charm that shields your class status." },
+          { key: "D", char: "T", cash: 2000, text: "Remind Daisy that you have given her everything she could ask for, and expect her to go through with the wedding instead of thinking about another man.", outcome: "You believe that your wealth and everything you have provided should be enough.", reason: "At the Pearl Necklace scene, you treated wealth as ownership over Daisy's devotion." }
+        ]
+      },
+      {
+        id: 14, name: "CHANCE", zone: "East Egg", zoneClass: "zone-east chance", type: "chance_end",
+        prompt: "A yellow roadster tears through the Valley of Ashes and doesn't stop. Everything goes dark.",
+        endReason: "Fatal Chance — The Yellow Roadster Crash"
+      },
+      {
+        id: 15, name: "Green Light Pier", zone: "East Egg", zoneClass: "zone-east", type: "event",
+        prompt: "The night is quiet, and the water is almost completely still. You stand at the end of Gatsby's dock, looking across the bay at the small green light near Daisy's house. His parties are over, his guests are gone, and his mansion is almost empty. What do you do?",
+        options: [
+          { key: "A", char: "T", cash: 2000, text: "Laugh at the idea of chasing a distant light and return to your mansion. You believe that money, power, and your social position are much more important than impossible dreams.", outcome: "You walk away without looking back. You are satisfied with what you already own.", reason: "At the Green Light Pier, you laughed off impossible dreams in favor of concrete power." },
+          { key: "B", char: "G", cash: -3000, text: "Keep looking at the green light with Gatsby and believe that one day he can still make his dream come true, no matter how long it takes.", outcome: "The green light is still shining across the water. You refuse to give up on what you have wanted for so long.", reason: "At the Green Light Pier, you kept gazing across the bay, refusing to surrender the dream." },
+          { key: "C", char: "D", cash: 3000, text: "Turn away from the light and return home, choosing to focus on the comfortable life you already have instead of chasing something uncertain.", outcome: "You close the door behind you and leave the green light out of sight.", reason: "At the Green Light Pier, you shut the door on uncertainty and returned to comfort." },
+          { key: "D", char: "N", cash: 2000, text: "Take one last look at the light and think about everything that has happened. You decide that it is time to accept the past and move forward.", outcome: "You finally understand that some things cannot return to the way they once were.", reason: "At the Green Light Pier, you accepted the past and chose to move forward." }
+        ]
+      }
+    ];
+
+    const CHARACTER_INFO = {
+      G: {
+        name: "Jay Gatsby",
+        archetype: "The Tragic Dreamer",
+        quote: "“Can’t repeat the past? Why of course you can!”",
+        analysis: "You are the player most willing to pay an extravagant price for an ideal or an illusion. You rarely measure return on investment, letting your cash drop steeply in pursuit of a past that may never return—and to prove you belong in a world that refuses to let you in."
+      },
+      N: {
+        name: "Nick Carraway",
+        archetype: "The Clear-Eyed Observer",
+        quote: "“I am one of the few honest people that I have ever known.”",
+        analysis: "Your balance remained remarkably steady because you chose restraint over spectacle. Unwilling to dominate others with money or chase empty glitter, you served as the solitary voice of conscience watching the extravagance unfold."
+      },
+      D: {
+        name: "Daisy Buchanan",
+        archetype: "The Golden Illusionist",
+        quote: "“Her voice is full of money.”",
+        analysis: "You mastered the art of enjoying the sparkle while retreating safely behind wealth whenever the bill comes due. When forced to choose between uncertain passion and guaranteed comfort, you consistently protected your security and social ease."
+      },
+      T: {
+        name: "Tom Buchanan",
+        archetype: "The Reckless Sovereign",
+        quote: "“They smashed up things and creatures and then retreated back into their money.”",
+        analysis: "Your balance grew effortlessly while you paid almost nothing in return. Deeply convinced that class is hereditary and rules exist only for those below, you used power, influence, and disdain to defend your inherited privilege."
+      }
+    };
+
+    // Game State
+    let state = {
+      initialClassId: 1,
+      classId: 1,
+      cash: 220000,
+      startCash: 220000,
+      pos: 0,
+      turn: 0,
+      maxTurns: 12,
+      hasPearl: false,
+      scores: { G: 0, N: 0, D: 0, T: 0 },
+      log: [], // { space, choice, char, text, cashDelta, reason }
+      gameOver: false,
+      endReason: "Completed 12 Turns"
+    };
+
+    function showScreen(id) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    function formatCash(n) {
+      return (n < 0 ? "-$" : "$") + Math.abs(n).toLocaleString();
+    }
+
+    function getSpaceIcon(space) {
+      const icons = {
+        start: '<svg viewBox="0 0 64 64"><path d="M10 34h34"/><path d="m34 22 12 12-12 12"/><path d="M18 18h12v12H18z"/></svg>',
+        chance: '<svg viewBox="0 0 64 64"><path d="M22 23c0-7 5-12 12-12s11 4 11 10c0 8-8 9-10 15v5"/><circle cx="35" cy="50" r="2"/><path d="M14 42h8M44 42h8M18 49l6-4M46 49l-6-4M18 31l-6-2M46 31l6-2"/></svg>',
+        bungalow: '<svg viewBox="0 0 64 64"><path d="M12 30 32 13l20 17"/><path d="M16 29v23h32V29"/><path d="M27 52V38h10v14"/><path d="M20 34h7v7h-7zM37 34h7v7h-7z"/></svg>',
+        books: '<svg viewBox="0 0 64 64"><path d="M14 42h36v9H14zM17 33h30v9H17zM20 24h24v9H20z"/><path d="M20 24l10-9h24l-10 9M14 42l10-9"/></svg>',
+        mansion: '<svg viewBox="0 0 64 64"><path d="M10 51h44V27H10z"/><path d="M7 27 32 12l25 15"/><path d="M19 27V16h8v11M37 27V16h8v11"/><path d="M27 51V38h10v13"/><path d="M14 34h7v7h-7zM43 34h7v7h-7z"/></svg>',
+        gas: '<svg viewBox="0 0 64 64"><path d="M16 13h28v39H16zM20 18h20v13H20zM21 52v5M39 52v5"/><path d="M44 22h5l7 7v17l-5 3"/><path d="M52 49c-5-1-7 4-3 7"/><circle cx="30" cy="41" r="3"/></svg>',
+        eyes: '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="22"/><circle cx="32" cy="32" r="9"/><circle cx="32" cy="32" r="3"/><path d="M12 32c8-8 12-11 20-11s12 3 20 11M12 32c8 8 12 11 20 11s12-3 20-11"/></svg>',
+        bridge: '<svg viewBox="0 0 64 64"><path d="M8 46h48M12 46V27M52 46V27"/><path d="M12 27c10 17 30 17 40 0M12 27c10 17 30 17 40 0"/><path d="M20 34v12M32 38v8M44 34v12"/><path d="M8 27h48"/></svg>',
+        flat: '<svg viewBox="0 0 64 64"><path d="M16 54V12h32v42"/><path d="M22 18h8v9h-8zM34 18h8v9h-8zM22 33h8v9h-8zM34 33h8v9h-8z"/><path d="M29 54V44h6v10"/></svg>',
+        hotel: '<svg viewBox="0 0 64 64"><path d="M11 54V20h42v34"/><path d="M16 20v-8h32v8M20 12V7h24v5"/><path d="M17 27h7v7h-7zM29 27h7v7h-7zM40 27h7v7h-7zM17 39h7v7h-7zM29 39h7v7h-7zM40 39h7v7h-7z"/></svg>',
+        pearl: '<svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="27"/><circle cx="32" cy="32" r="19"/><path d="M17 32h30M32 17v30"/><circle cx="32" cy="32" r="4"/></svg>',
+        pier: '<svg viewBox="0 0 64 64"><path d="M10 40h44M18 40l8-17h12l8 17"/><path d="M32 23V11"/><circle cx="32" cy="8" r="4"/><path d="M14 46v9M24 46v9M40 46v9M50 46v9"/><path d="M7 55h50"/></svg>',
+        end: '<svg viewBox="0 0 64 64"><path d="M32 8 52 18v20L32 56 12 38V18z"/><path d="M32 18v26M22 31h20"/></svg>'
+      };
+      if (space.type === 'chance_downgrade' || space.type === 'chance_end') return icons.chance;
+      if (space.id === 0) return icons.start;
+      if (space.id === 1) return icons.bungalow;
+      if (space.id === 3) return icons.books;
+      if (space.id === 4) return icons.mansion;
+      if (space.id === 5) return icons.gas;
+      if (space.id === 7) return icons.eyes;
+      if (space.id === 8) return icons.bridge;
+      if (space.id === 9) return icons.flat;
+      if (space.id === 11) return icons.hotel;
+      if (space.id === 12) return icons.mansion;
+      if (space.id === 13) return icons.pearl;
+      if (space.id === 15) return icons.pier;
+      return icons.end;
+    }
+
+    function buildBoard() {
+      const board = document.getElementById('board-grid');
+      board.querySelectorAll('.cell').forEach(c => c.remove());
+
+      SPACES.forEach((space, idx) => {
+        const [r, c] = BOARD_COORDS[idx];
+        const el = document.createElement('div');
+        el.className = `cell ${space.type === 'chance_downgrade' || space.type === 'chance_end' ? 'chance' : ''} ${space.type === 'start' ? 'start' : ''}`;
+        el.style.gridRow = r;
+        el.style.gridColumn = c;
+        el.id = `cell-${idx}`;
+
+        let bar = '';
+        if (space.zoneClass && space.zoneClass !== 'start') {
+          bar = `<div class="zone-bar ${space.zoneClass.split(' ')[0]}"></div>`;
+        }
+        el.innerHTML = `${bar}<div class="cell-icon">${getSpaceIcon(space)}</div><span class="cell-name">${space.name}</span>`;
+        board.appendChild(el);
+      });
+      updateBoardToken();
+    }
+
+    function updateBoardToken() {
+      document.querySelectorAll('.cell').forEach(c => {
+        c.classList.remove('active-cell');
+        const old = c.querySelector('.player-token');
+        if (old) old.remove();
+      });
+      const active = document.getElementById(`cell-${state.pos}`);
+      if (active) {
+        active.classList.add('active-cell');
+      }
+      const locationName = SPACES[state.pos].name.toUpperCase();
+      document.getElementById('center-pos-label').textContent = `POSITION: ${locationName}`;
+      document.getElementById('fps-location').textContent = `CURRENT POSITION: ${locationName}`;
+    }
+
+    function updateHUD() {
+      document.getElementById('hud-class').textContent = CLASSES[state.classId].name;
+      document.getElementById('hud-cash').textContent = formatCash(state.cash);
+      document.getElementById('hud-turn').textContent = `${state.turn} / ${state.maxTurns}`;
+      const pearlEl = document.getElementById('hud-pearl');
+      if (state.hasPearl) {
+        pearlEl.textContent = "✦ $350,000 Pearl Necklace";
+        pearlEl.style.opacity = "1";
+      } else {
+        pearlEl.textContent = "No Pearl Necklace";
+        pearlEl.style.opacity = "0.35";
+      }
+    }
+
+    function selectResidence(id) {
+      const cls = CLASSES[id];
+      state.initialClassId = id;
+      state.classId = id;
+      state.cash = cls.startCash;
+      state.startCash = cls.startCash;
+      state.pos = 0;
+      state.turn = 0;
+      state.hasPearl = false;
+      state.scores = { G: 0, N: 0, D: 0, T: 0 };
+      state.log = [];
+      state.gameOver = false;
+
+      buildBoard();
+      updateHUD();
+      showScreen('screen-game');
+      animateCameraToCurrentSpace();
+      renderDicePrompt();
+    }
+
+    function renderDicePrompt(message = "") {
+      if (state.turn >= state.maxTurns) {
+        endGame("Completed 12 Turns");
+        return;
+      }
+      showEventModal(false);
+      showCentralDice(true);
+      const panel = document.getElementById('event-panel');
+      panel.innerHTML = `
+        <div>
+          <span class="zone-tag">${CLASSES[state.classId].name} • Turn ${state.turn + 1} of ${state.maxTurns}</span>
+          <h2 class="event-title">${SPACES[state.pos].name}</h2>
+          <p class="event-desc">
+            ${message || "You stand ready to step further into 1922 New York. Roll the dice in the center of the board."}
+          </p>
+        </div>
+      `;
+    }
+
+    function showCentralDice(show) {
+      const overlay = document.getElementById('dice-overlay');
+      if (!overlay) return;
+      overlay.className = `dice-overlay${show ? " active" : ""}`;
+    }
+
+    function showEventModal(show) {
+      document.getElementById('event-modal').classList.toggle('active', show);
+    }
+
+    function rollDice() {
+      const overlay = document.getElementById('dice-overlay');
+      const diceEl = document.getElementById('central-dice');
+      if (overlay.classList.contains('rolling') || overlay.classList.contains('show-result')) return;
+      overlay.className = "dice-overlay active rolling";
+      let ticks = 0;
+      const interval = setInterval(() => {
+        diceEl.dataset.pips = Math.floor(Math.random() * 6) + 1;
+        ticks++;
+        if (ticks >= 8) {
+          clearInterval(interval);
+          let roll = Math.floor(Math.random() * 6) + 1;
+          while (
+            state.turn === 0 &&
+            SPACES[(state.pos + roll) % SPACES.length].type === 'chance_end'
+          ) {
+            roll = Math.floor(Math.random() * 6) + 1;
+          }
+          diceEl.dataset.pips = roll;
+          diceEl.setAttribute('aria-label', `Die showing ${roll}`);
+          overlay.className = "dice-overlay active show-result";
+          setTimeout(() => movePlayer(roll), 650);
+        }
+      }, 60);
+    }
+
+    function movePlayer(steps) {
+      state.turn++;
+      const prevPos = state.pos;
+      const finalPos = (prevPos + steps) % SPACES.length;
+      let passedMsg = "";
+      if (prevPos + steps >= SPACES.length) {
+        const bonus = CLASSES[state.classId].passStart;
+        state.cash += bonus;
+        passedMsg = ` You passed START and collected ${formatCash(bonus)}.`;
+      }
+      showCentralDice(false);
+      state.pos = finalPos;
+      updateHUD();
+      updateBoardToken();
+      animateCameraToCurrentSpace();
+      setTimeout(() => handleSpace(SPACES[state.pos], passedMsg), 520);
+    }
+
+    function animateCameraToCurrentSpace() {
+      const board = document.getElementById('board-grid');
+      const stage = document.getElementById('board-stage');
+      const viewport = stage.parentElement;
+      const active = document.getElementById(`cell-${state.pos}`);
+      const previousBoardTransform = board.style.transform;
+      const previousBoardTransition = board.style.transition;
+      const previousStageTransform = stage.style.transform;
+      const previousStageTransition = stage.style.transition;
+
+      board.style.transformOrigin = "50% 50%";
+      board.style.transition = "none";
+      stage.style.transition = "none";
+      stage.style.transform = "translate3d(0, 0, 0)";
+      board.style.transform = "perspective(3000px) rotateX(48deg) scale(1.8)";
+      void board.offsetWidth;
+
+      const viewportRect = viewport.getBoundingClientRect();
+      const targetBoardTransform = "perspective(3000px) rotateX(48deg) scale(1.8)";
+
+      const fittedActiveRect = active.getBoundingClientRect();
+      const offsetX = viewportRect.left + viewportRect.width / 2 - (fittedActiveRect.left + fittedActiveRect.width / 2);
+      const offsetY = viewportRect.top + viewportRect.height / 2 - (fittedActiveRect.top + fittedActiveRect.height / 2);
+      const targetStageTransform = `translate3d(${offsetX}px, ${offsetY}px, 0)`;
+
+      stage.style.transform = previousStageTransform || "translate3d(0, 0, 0)";
+      board.style.transform = previousBoardTransform;
+      void board.offsetWidth;
+      board.style.transition = previousBoardTransition;
+      stage.style.transition = previousStageTransition;
+      void stage.offsetWidth;
+      board.style.transform = targetBoardTransform;
+      stage.style.transform = targetStageTransform;
+
+      board.classList.remove('camera-moving');
+      stage.classList.remove('camera-moving');
+      void board.offsetWidth;
+      board.classList.add('camera-moving');
+      stage.classList.add('camera-moving');
+
+      clearTimeout(stage._cameraTimer);
+      stage._cameraTimer = setTimeout(() => {
+        board.classList.remove('camera-moving');
+        stage.classList.remove('camera-moving');
+      }, 420);
+    }
+
+    function handleSpace(space, passedMsg) {
+      const panel = document.getElementById('event-panel');
+      showCentralDice(false);
+
+      if (space.type === 'start') {
+        state.log.push({ space: "START", choice: "-", char: "-", text: `Landed on START.${passedMsg}` });
+        renderDicePrompt(`You return to where the summer began.${passedMsg}`);
+        return;
+      }
+
+      if (space.type === 'chance_end') {
+        showEventModal(true);
+        state.log.push({ space: `CHANCE (${space.zone})`, choice: "!", char: "-", text: space.prompt });
+        panel.innerHTML = `
+          <div>
+            <span class="zone-tag" style="border-color:#a83232; color:#ff9e9e;">${space.zone} • Fatal Chance</span>
+            <h2 class="event-title" style="color:#ff9e9e;">Tragedy Strikes</h2>
+            <p class="event-desc">“${space.prompt}”</p>
+            <div class="outcome-box" style="border-left-color:#a83232;">
+              <div class="outcome-delta">GAME OVER</div>
+              <p style="font-size:0.9rem;">Your journey ends abruptly. Let us see which character your choices revealed before the end.</p>
+            </div>
+          </div>
+          <button class="btn-gold" onclick="endGame('${space.endReason}')">Reveal My Character</button>
+        `;
+        return;
+      }
+
+      if (space.type === 'chance_downgrade') {
+        showEventModal(true);
+        const pearlOptions = state.hasPearl ? `
+          <button class="option-btn" onclick="resolveDowngrade(true, '${space.zone}')">
+            <span class="option-letter">✦</span> <strong>Use $350,000 Pearl Necklace</strong> to block the social downgrade (consumes the charm).
+          </button>
+        ` : '';
+        panel.innerHTML = `
+          <div>
+            <span class="zone-tag">${space.zone} • CHANCE</span>
+            <h2 class="event-title">Scandal &amp; Downgrade</h2>
+            <p class="event-desc">“${space.prompt}”</p>
+            <p style="font-size:0.88rem; color:var(--gold-light); margin-bottom:1rem;">
+              ${state.hasPearl ? "Your $350,000 Pearl Necklace can shield your social standing—will you spend it?" : "Without the Pearl Necklace, your social class will drop one tier."}
+            </p>
+            ${pearlOptions}
+            <button class="option-btn" onclick="resolveDowngrade(false, '${space.zone}')">
+              <span class="option-letter">!</span> Accept the consequence (Social status drops one tier).
+            </button>
+          </div>
+        `;
+        return;
+      }
+
+      // Normal 11 literary spaces
+      showEventModal(true);
+      let optionsHtml = space.options.map((opt, i) => `
+        <button class="option-btn" onclick="chooseOption(${space.id}, ${i})">
+          <span class="option-letter">${opt.key}.</span> ${opt.text}
+        </button>
+      `).join('');
+
+      panel.innerHTML = `
+        <div>
+          <span class="zone-tag">${space.zone}</span>
+          <h2 class="event-title">${space.name}</h2>
+          <p class="event-desc">${space.prompt}${passedMsg ? `<br><span style="color:#f3dc8a; font-size:0.95rem;">${passedMsg}</span>` : ""}</p>
+          <div>${optionsHtml}</div>
+        </div>
+      `;
+    }
+
+    function resolveDowngrade(usePearl, zone) {
+      const panel = document.getElementById('event-panel');
+      let msg = "";
+      if (usePearl) {
+        state.hasPearl = false;
+        msg = "You used the $350,000 Pearl Necklace to silence the scandal and protect your social standing.";
+        state.log.push({ space: `CHANCE (${zone})`, choice: "Shielded", char: "D", text: "Consumed Pearl Necklace to block downgrade." });
+      } else {
+        if (state.classId < 3) {
+          state.classId++;
+          msg = `Your reputation falters. You have been downgraded to <strong>${CLASSES[state.classId].name}</strong>.`;
+        } else {
+          msg = `Already in the <strong>Valley of Ashes</strong>, you endure the full weight of the scandal.`;
+        }
+        state.log.push({ space: `CHANCE (${zone})`, choice: "Downgraded", char: "-", text: `Encountered scandal → status: ${CLASSES[state.classId].name}` });
+      }
+      updateHUD();
+      panel.innerHTML = `
+        <div>
+          <span class="zone-tag">${zone} • Outcome</span>
+          <h2 class="event-title">${usePearl ? "Protected by Pearls" : "Fall From Grace"}</h2>
+          <div class="outcome-box">
+            <p style="font-size:0.95rem;">${msg}</p>
+          </div>
+        </div>
+        <button class="btn-gold" onclick="renderDicePrompt()">Continue Journey</button>
+      `;
+    }
+
+    function chooseOption(spaceId, optIdx) {
+      const space = SPACES[spaceId];
+      const opt = space.options[optIdx];
+      state.cash += opt.cash;
+      state.scores[opt.char]++;
+      if (opt.grantPearl) state.hasPearl = true;
+
+      state.log.push({
+        space: space.name,
+        choice: opt.key,
+        char: opt.char,
+        cashDelta: opt.cash,
+        text: `${space.name} → ${opt.key} (${formatCash(opt.cash)})`,
+        reason: opt.reason
+      });
+
+      updateHUD();
+
+      const panel = document.getElementById('event-panel');
+      panel.innerHTML = `
+        <div>
+          <span class="zone-tag">${space.zone} • Choice ${opt.key}</span>
+          <h2 class="event-title">${space.name}</h2>
+          <div class="outcome-box">
+            <div class="outcome-delta">Cash Change: ${formatCash(opt.cash)} ${opt.grantPearl ? " • + Pearl Necklace Acquired!" : ""}</div>
+            <p class="font-serif" style="font-size:1.18rem; line-height:1.55;">${opt.outcome}</p>
+          </div>
+        </div>
+        <button class="btn-gold" onclick="renderDicePrompt()">Next Turn</button>
+      `;
+    }
+
+    function determineWinner() {
+      const s = state.scores;
+      const maxVal = Math.max(s.G, s.N, s.D, s.T);
+      const tied = ['G','N','D','T'].filter(k => s[k] === maxVal);
+      if (tied.length === 1) return tied[0];
+
+      // Tie-breaker rules from 20美 Final Project_character.pdf
+      const cashDelta = state.cash - state.startCash;
+      if (tied.includes('G') && cashDelta < 0) return 'G';
+      if (tied.includes('T') && (state.classId === 0 || cashDelta >= 2000)) return 'T';
+      if (tied.includes('D') && (state.hasPearl || state.log.some(l => l.space.includes('Pearl Necklace') && l.choice === 'C'))) return 'D';
+      if (tied.includes('N')) return 'N';
+      return tied[0];
+    }
+
+    function endGame(reasonText) {
+      showEventModal(false);
+      showCentralDice(false);
+      state.gameOver = true;
+      state.endReason = reasonText;
+      const winnerKey = determineWinner();
+      const info = CHARACTER_INFO[winnerKey];
+      const totalVotes = Math.max(1, state.scores.G + state.scores.N + state.scores.D + state.scores.T);
+      const cashDelta = state.cash - state.startCash;
+
+      const pct = k => Math.round((state.scores[k] / totalVotes) * 100);
+
+      // Pick 2-3 key turning points for Literary Reason Behind Your Ending
+      const keyMoments = state.log.filter(l => l.char === winnerKey && l.reason).slice(-3);
+      const reasonsHtml = keyMoments.length
+        ? keyMoments.map(m => `<li>${m.reason}</li>`).join('')
+        : `<li>Your restraint and financial path across 1922 New York closely mirrored ${info.name}'s worldview in Fitzgerald's novel.</li>`;
+
+      const journeyHtml = state.log.length
+        ? state.log.map(l => `<li><strong>${l.space}</strong>: ${l.choice === '!' || l.choice === '-' ? l.text : `Option ${l.choice} (${l.cashDelta !== undefined ? formatCash(l.cashDelta) : ''})`}</li>`).join('')
+        : `<li>Ended before completing any literary encounters.</li>`;
+
+      document.getElementById('result-card-content').innerHTML = `
+        <div class="sunburst-top">✦ ◈ ✦</div>
+        <div class="card-kicker">The Green Light Monopoly • ${state.endReason}</div>
+        <h2 class="result-char-name">${info.name}</h2>
+        <div class="result-archetype">${info.archetype}</div>
+        <div class="result-quote">${info.quote}</div>
+
+        <div class="card-section">
+          <h3>Why You Are This Character</h3>
+          <p style="font-size:0.86rem; color:#dce4df; margin-bottom:0.8rem;">
+            ${info.analysis}
+          </p>
+          <p style="font-size:0.8rem; color:var(--gold-light); margin-bottom:0.7rem;">
+            Final Residence: <strong>${CLASSES[state.classId].name}</strong>
+            ${state.initialClassId !== state.classId ? `(Started: ${CLASSES[state.initialClassId].name})` : ""}
+            &nbsp;|&nbsp; Cash Delta: <strong>${formatCash(cashDelta)}</strong>
+          </p>
+          <div class="bar-row"><span>Jay Gatsby (G)</span><div class="bar-track"><div class="bar-fill" style="width:${pct('G')}%"></div></div><span>${pct('G')}%</span></div>
+          <div class="bar-row"><span>Nick Carraway (N)</span><div class="bar-track"><div class="bar-fill" style="width:${pct('N')}%"></div></div><span>${pct('N')}%</span></div>
+          <div class="bar-row"><span>Daisy Buchanan (D)</span><div class="bar-track"><div class="bar-fill" style="width:${pct('D')}%"></div></div><span>${pct('D')}%</span></div>
+          <div class="bar-row"><span>Tom Buchanan (T)</span><div class="bar-track"><div class="bar-fill" style="width:${pct('T')}%"></div></div><span>${pct('T')}%</span></div>
+        </div>
+
+        <div class="card-section">
+          <h3>Your Journey / Choice Log</h3>
+          <ul class="journey-list">${journeyHtml}</ul>
+        </div>
+
+        <div class="card-section">
+          <h3>Literary Reason Behind Your Ending</h3>
+          <ul style="margin-left:1.1rem; font-size:0.84rem; color:#e6ece8; line-height:1.55;">
+            ${reasonsHtml}
+          </ul>
+        </div>
+      `;
+
+      showScreen('screen-result');
+    }
+
+    let cameraResizeFrame = null;
+    window.addEventListener('resize', () => {
+      if (cameraResizeFrame !== null) cancelAnimationFrame(cameraResizeFrame);
+      cameraResizeFrame = requestAnimationFrame(() => {
+        cameraResizeFrame = null;
+        if (document.getElementById('screen-game').classList.contains('active')) {
+          animateCameraToCurrentSpace();
+        }
+      });
+    });
+  </script>
+</body>
+</html>
