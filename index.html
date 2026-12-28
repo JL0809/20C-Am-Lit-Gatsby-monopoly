@@ -163,14 +163,46 @@
       margin: 2rem 0;
     }
     .class-card {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      display: grid;
+      grid-template-rows: clamp(140px, 18vw, 200px) 1fr;
       background: rgba(11, 36, 32, 0.85);
       border: 1px solid rgba(212, 175, 55, 0.45);
-      padding: 1.4rem;
+      padding: 0;
       cursor: pointer;
       transition: all 0.25s ease;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
+    }
+    .class-card::before {
+      content: "";
+      grid-row: 1;
+      min-height: 0;
+      background-position: center 44%;
+      background-size: cover;
+      transition: transform 0.25s ease;
+    }
+    .class-card:hover::before {
+      transform: scale(1.04);
+    }
+    .class-east-egg::before {
+      background-image: url("./assets/region-backgrounds/East Egg.jpg");
+    }
+    .class-west-egg::before {
+      background-image: url("./assets/region-backgrounds/West Egg.jpg");
+    }
+    .class-new-york::before {
+      background-image: url("./assets/region-backgrounds/New York City.jpg");
+    }
+    .class-valley::before {
+      background-image: url("./assets/region-backgrounds/Valley of Ashes.jpg");
+    }
+    .class-card > div {
+      grid-row: 2;
+      position: relative;
+      z-index: 1;
+      padding: 1.2rem 1.4rem;
+      background: rgba(7, 19, 17, 0.98);
     }
     .class-card:hover {
       border-color: var(--gold-light);
@@ -756,6 +788,17 @@
       text-shadow: 0 2px 14px rgba(212, 175, 55, 0.45);
       margin-bottom: 0.2rem;
     }
+    .result-portrait {
+      display: block;
+      width: min(220px, 72%);
+      aspect-ratio: 1;
+      object-fit: contain;
+      margin: 0.75rem auto 1rem;
+      padding: 4px;
+      border: 2px solid var(--gold);
+      background: #0b2420;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+    }
     .result-archetype {
       text-align: center;
       font-family: 'Cormorant Garamond', serif;
@@ -1141,7 +1184,7 @@
       </p>
 
       <div class="class-grid" style="text-align:left;">
-        <div class="class-card" onclick="selectResidence(0)">
+        <div class="class-card class-east-egg" onclick="selectResidence(0)">
           <div>
             <h3>East Egg</h3>
             <div class="class-sub">The Georgian Colonial Estate</div>
@@ -1153,7 +1196,7 @@
           </div>
         </div>
 
-        <div class="class-card" onclick="selectResidence(1)">
+        <div class="class-card class-west-egg" onclick="selectResidence(1)">
           <div>
             <h3>West Egg</h3>
             <div class="class-sub">The Colossal Mansion</div>
@@ -1165,7 +1208,7 @@
           </div>
         </div>
 
-        <div class="class-card" onclick="selectResidence(2)">
+        <div class="class-card class-new-york" onclick="selectResidence(2)">
           <div>
             <h3>New York City</h3>
             <div class="class-sub">158th Street Apartment</div>
@@ -1177,7 +1220,7 @@
           </div>
         </div>
 
-        <div class="class-card" onclick="selectResidence(3)">
+        <div class="class-card class-valley" onclick="selectResidence(3)">
           <div>
             <h3>Valley of Ashes</h3>
             <div class="class-sub">Above the Garage</div>
@@ -1414,6 +1457,13 @@
         ]
       }
     ];
+
+    const CHARACTER_PORTRAITS = {
+      G: "./assets/character-portraits/jay.jpg",
+      N: "./assets/character-portraits/nick.jpg",
+      D: "./assets/character-portraits/daisy.jpg",
+      T: "./assets/character-portraits/tom.jpg"
+    };
 
     const CHARACTER_INFO = {
       G: {
@@ -1862,6 +1912,7 @@
         <div class="sunburst-top">✦ ◈ ✦</div>
         <div class="card-kicker">The Green Light Monopoly • ${state.endReason}</div>
         <h2 class="result-char-name">${info.name}</h2>
+        <img class="result-portrait" src="${CHARACTER_PORTRAITS[winnerKey]}" alt="${info.name}">
         <div class="result-archetype">${info.archetype}</div>
         <div class="result-quote">${info.quote}</div>
 
